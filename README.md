@@ -83,7 +83,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 -RunTests -RunBenchmarks
 
 ## 自动化验证（含官方 `git fsck --full --strict` 互通测试）
 
-`MiniGitTests.java` 共有 **8 项自动化测试**，其中第 8 项会**全程仅用 `MiniGit`** 构建包含嵌套子目录、`a-b` vs `a/` 排序边界、多提交与多分支的完整仓库，再调用系统真实的 `git fsck --full --strict`、`git status --porcelain`、`git log` 和 `git branch` 验证二进制 100% 兼容（并在 GitHub Actions Ubuntu CI 中每次推送自动复跑）。
+`MiniGitTests.java` 共有 **9 项自动化测试**，其中包含 UTC `+0000` 时区规范校验以及全程仅用 `MiniGit` 构建包含嵌套子目录、`a-b` vs `a/` 排序边界、多提交与多分支的完整仓库，再调用系统真实的 `git fsck --full --strict`、`git status --porcelain`、`git log` 和 `git branch` 验证二进制 100% 兼容（并在 GitHub Actions Ubuntu CI 中每次推送自动复跑）。
 
 ## License
 

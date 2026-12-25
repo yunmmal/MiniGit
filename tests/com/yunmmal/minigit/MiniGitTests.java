@@ -25,6 +25,7 @@ public final class MiniGitTests {
         run("MyersDiff: shortest edit script exactness & unified diff hunks", MiniGitTests::testMyersDiff);
         run("Workflow: init -> add -> status -> commit -> modify -> diff -> log", MiniGitTests::testFullWorkflow);
         run("Branching: branch & checkout restore/delete tracked files cleanly", MiniGitTests::testBranchAndCheckout);
+        run("Timezone: UTC formats as +0000 (not 'Z') for git fsck --strict", MiniGitTests::testGitTimezoneFormat);
         run("Interop: official `git fsck --full --strict`, `git status`, `git log`", MiniGitTests::testOfficialGitInterop);
 
         System.out.println("-----------------------------------------------------------------");
@@ -179,6 +180,13 @@ public final class MiniGitTests {
             assertEq("v2-feature\n", Files.readString(tmp.resolve("base.txt")), "feature base.txt restored");
             assertTrue(Files.exists(tmp.resolve("sub/only_feature.txt")), "feature file restored");
         } finally { deleteTree(tmp); }
+    }
+
+    private static void testGitTimezoneFormat() {
+        var utc = java.time.ZonedDateTime.of(2026, 1, 1, 0, 0, 0, 0, java.time.ZoneOffset.UTC);
+        var cst = java.time.ZonedDateTime.of(2026, 1, 1, 8, 0, 0, 0, java.time.ZoneOffset.ofHours(8));
+        assertEq("+0000", MiniGitRepo.formatGitTimezone(utc), "UTC must emit +0000, never Z");
+        assertEq("+0800", MiniGitRepo.formatGitTimezone(cst), "UTC+8 must emit +0800");
     }
 
     private static void testOfficialGitInterop() throws Exception {

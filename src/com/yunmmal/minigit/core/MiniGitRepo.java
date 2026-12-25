@@ -232,7 +232,7 @@ public final class MiniGitRepo {
 
         ZonedDateTime now = ZonedDateTime.now(ZoneId.systemDefault());
         long epochSec = now.toEpochSecond();
-        String tz = DateTimeFormatter.ofPattern("XX").format(now);
+        String tz = formatGitTimezone(now);
         String name = (authorName == null || authorName.isBlank()) ? "yunmmal" : authorName.trim();
         String email = (authorEmail == null || authorEmail.isBlank()) ? "yunmmal@users.noreply.github.com" : authorEmail.trim();
         String ident = String.format("%s <%s> %d %s", name, email, epochSec, tz);
@@ -456,6 +456,11 @@ public final class MiniGitRepo {
             }
         });
         return result;
+    }
+
+    public static String formatGitTimezone(ZonedDateTime dt) {
+        // Lowercase 'xx' always emits +0000 for UTC instead of 'Z' (required by git fsck --strict)
+        return DateTimeFormatter.ofPattern("xx").format(dt);
     }
 
     private static String toGitPath(Path rel) {
